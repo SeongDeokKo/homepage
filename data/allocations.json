@@ -1,0 +1,103 @@
+{
+  "period": "2026-11",
+  "signal_as_of": "2026-11-30",
+  "updated_at_utc": "2026-12-08T11:56:21+00:00",
+  "input_prices_through": {
+    "BIL": "2026-11-30",
+    "BND": "2026-11-30",
+    "DBC": "2026-11-30",
+    "EWJ": "2026-11-30",
+    "GLD": "2026-11-30",
+    "GSG": "2026-11-30",
+    "HYG": "2026-11-30",
+    "IEF": "2026-11-30",
+    "IWD": "2026-11-30",
+    "IWM": "2026-11-30",
+    "LQD": "2026-11-30",
+    "QQQ": "2026-11-30",
+    "SHY": "2026-11-30",
+    "SPY": "2026-11-30",
+    "TLT": "2026-11-30",
+    "VGK": "2026-11-30",
+    "VNQ": "2026-11-30",
+    "VWO": "2026-11-30"
+  },
+  "pricing_note": "Yahoo Finance adjusted ETF prices; distributions may differ from original total-return indices.",
+  "signal_note": "US ETF signals drive both implementations. FRED unemployment is lagged one observation month.",
+  "strategies": {
+    "permanent": {
+      "weights": {
+        "BIL": 0.25,
+        "GLD": 0.25,
+        "SPY": 0.25,
+        "TLT": 0.25
+      },
+      "status": "static"
+    },
+    "all_weather": {
+      "weights": {
+        "DBC": 0.075,
+        "GLD": 0.075,
+        "IEF": 0.15,
+        "SPY": 0.3,
+        "TLT": 0.4
+      },
+      "status": "static"
+    },
+    "laa": {
+      "weights": {
+        "GLD": 0.25,
+        "IEF": 0.25,
+        "IWD": 0.25,
+        "QQQ": 0.25
+      },
+      "status": "computed",
+      "signal": {
+        "unemployment_warning": false,
+        "spy_below_10_month_mean": false,
+        "sleeve": "QQQ",
+        "unemployment": {
+          "period": "2026-10",
+          "value": 4.1,
+          "mean_12": 4.2667,
+          "warning": false
+        },
+        "spy_monthly_close": 732.92,
+        "spy_10_month_mean": 730.196
+      }
+    },
+    "daa": {
+      "weights": {
+        "SHY": 1.0
+      },
+      "status": "computed",
+      "signal": {
+        "canary_momentum": {
+          "VWO": -0.576069,
+          "BND": -0.016712
+        },
+        "bad_canaries": [
+          "VWO",
+          "BND"
+        ],
+        "defensive_fraction": 1.0,
+        "best_defensive": "SHY",
+        "offensive_ranking": [
+          "VNQ",
+          "LQD",
+          "TLT",
+          "HYG",
+          "SPY",
+          "IWM",
+          "VGK",
+          "EWJ",
+          "VWO",
+          "QQQ",
+          "GSG",
+          "GLD"
+        ]
+      }
+    }
+  },
+  "history": []
+}
